@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Recettes du Manager - L'Eure de se Reposer</title>
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --primary: #e67e22; 
+            --secondary: #2c3e50;
+            --accent-green: #27ae60;
+            --accent-blue: #2980b9;
+            --accent-red: #c0392b;
+            --accent-yellow: #f1c40f;
+            --card-bg: #ffffff;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif; 
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 8px solid var(--primary);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+        }
+
+        .author-name {
+            font-size: 1.8em;
+            color: white;
+            font-weight: bold;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            color: var(--accent-yellow);
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .intro-box {
+            background: #fff3e0;
+            border-left: 6px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            border-bottom: 4px dashed var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 0 var(--secondary);
+            border: 3px solid var(--secondary);
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kpi-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .kpi-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .kpi-formula {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 2px dashed #bdc3c7;
+            margin-bottom: 15px;
+        }
+
+        .kpi-desc {
+            text-align: justify;
+        }
+
+        .card-to { border-color: var(--accent-blue); box-shadow: 0 10px 0 var(--accent-blue); }
+        .card-to .kpi-title { color: var(--accent-blue); }
+        .card-pm { border-color: var(--accent-green); box-shadow: 0 10px 0 var(--accent-green); }
+        .card-pm .kpi-title { color: var(--accent-green); }
+        .card-revpar { border-color: var(--accent-red); box-shadow: 0 10px 0 var(--accent-red); }
+        .card-revpar .kpi-title { color: var(--accent-red); }
+        .card-captage { border-color: var(--primary); box-shadow: 0 10px 0 var(--primary); }
+        .card-captage .kpi-title { color: var(--primary); }
+
+        /* Atelier Stratégique Styles */
+        .atelier-container {
+            background: #e8f4f8;
+            border-radius: 25px;
+            padding: 30px;
+            border: 4px solid var(--accent-blue);
+            margin-bottom: 50px;
+        }
+        
+        .cloches-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cloche-card {
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cloche-card:hover {
+            transform: scale(1.02);
+            background: #f1c40f;
+        }
+
+        .cloche-icon {
+            font-size: 5em;
+            margin-bottom: 10px;
+        }
+
+        .cloche-content {
+            display: none;
+            background: #fff;
+            border: 2px dashed var(--secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: left;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            background: #ecf0f1;
+            border-radius: 25px;
+            padding: 40px;
+            border: 4px solid var(--secondary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard { grid-template-columns: 1fr; }
+            .cloches-grid { grid-template-columns: 1fr; }
+        }
+
+        .dash-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #bdc3c7;
+        }
+
+        .dash-panel h3 {
+            margin-top: 0;
+            color: var(--secondary);
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1.2em;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .results {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        .result-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .result-value {
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.2em;
+        }
+
+        .val-to { background-color: var(--accent-blue); }
+        .val-pm { background-color: var(--accent-green); }
+        .val-revpar { background-color: var(--accent-red); }
+        .val-captage { background-color: var(--primary); }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏨 L'Eure de se Reposer 🍽️</h1>
+    <div class="author-name">Emmanuel Boutée</div>
+    <p>Le Carnet de Recettes du Manager CHR - L'art de maîtriser ses ratios</p>
+</header>
+
+<div class="container">
+    
+    <div class="intro-box">
+        <strong>🧑‍🍳 Mot du Chef :</strong> Cuisiner sans goûter ? Impossible. Piloter une auberge aux abords de Chartres sans instruments ? Pareil ! Les statistiques ne sont pas que des chiffres froids de la comptabilité, ce sont les "yeux" et le "palais" du gestionnaire. Voici le menu dégustation de nos indicateurs clés.
+    </div>
+
+    <div style="text-align: center;">
+        <h2 class="section-title">Chapitre 1 : Les Ingrédients (KPI) 🛏️🍽️</h2>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card card-to">
+            <div class="kpi-icon">📊</div>
+            <div class="kpi-title">Le Taux d'Occupation (TO)</div>
+            <div class="kpi-formula">Chambres louées ÷ Chambres dispo.</div>
+            <div class="kpi-desc">
+                <strong>L'ingrédient principal.</strong> Mesure l'utilisation de notre capacité. A-t-on fait le plein ? (Attention, un hôtel plein avec des prix bradés n'est pas toujours rentable !)
+            </div>
+        </div>
+
+        <div class="kpi-card card-pm">
+            <div class="kpi-icon">🏷️</div>
+            <div class="kpi-title">Le Prix Moyen (PM)</div>
+            <div class="kpi-formula">CA Chambres ÷ Chambres louées</div>
+            <div class="kpi-desc">
+                <strong>L'assaisonnement.</strong> Révèle comment nous tenons nos prix face aux négociations et aux promotions. 
+            </div>
+        </div>
+
+        <div class="kpi-card card-revpar">
+            <div class="kpi-icon">👑</div>
+            <div class="kpi-title">Le RevPAR</div>
+            <div class="kpi-formula">CA Chambres ÷ Chambres dispo.</div>
+            <div class="kpi-desc">
+                <strong>Le Plat Signature !</strong> Il combine volume et valeur. Il traque le gâchis : une chambre vide rapporte 0€. <em>Le RevPAR sera toujours inférieur ou égal au PM.</em>
+            </div>
+        </div>
+    </div>
+
+    <div class="atelier-container">
+        <div style="text-align: center;">
+            <h2 class="section-title" style="border-bottom-color: var(--accent-blue); color: var(--accent-blue);">L'Atelier Stratégique : Le Choix du Chef 🤔</h2>
+            <p style="font-size: 1.2em;">Voici un dilemme. Ces deux scénarios génèrent <strong>exactement le même RevPAR (60 €)</strong>. Laquelle de ces stratégies choisissez-vous pour "L'Eure de se Reposer" ? <br><em>Cliquez sur les cloches pour découvrir l'analyse !</em></p>
+        </div>
+
+        <div class="cloches-grid">
+            <div class="cloche-card" onclick="toggleCloche('cloche-a')">
+                <div class="cloche-icon">🛎️</div>
+                <h3>Cloche A : Le Calme</h3>
+                <p><strong>TO : 50%</strong> <br> <strong>Prix Moyen : 120€</strong></p>
+                <div id="cloche-a" class="cloche-content">
+                    <strong>✅ L'Option A préserve l'outil :</strong><br>
+                    - Réduit les frais variables (produits d'accueil, blanchisserie, temps de ménage).<br>
+                    - Réduit l'usure matérielle des chambres.<br>
+                    - <em>Idéal :</em> Si le restaurant est fermé (jour de repos) et qu'on ne peut pas générer de ventes annexes.
+                </div>
+            </div>
+
+            <div class="cloche-card" onclick="toggleCloche('cloche-b')">
+                <div class="cloche-icon">🛎️</div>
+                <h3>Cloche B : Le Volume</h3>
+                <p><strong>TO : 100%</strong> <br> <strong>Prix Moyen : 60€</strong></p>
+                <div id="cloche-b" class="cloche-content">
+                    <strong>✅ L'Option B maximise les annexes :</strong><br>
+                    - Amène le double de clients dans l'établissement !<br>
+                    - Favorise le Cross-selling (Ventes additionnelles).<br>
+                    - <em>Idéal :</em> Si notre bar, notre spa et notre restaurant tournent à plein régime avec de fortes marges. On "brade" la chambre pour remplir le restaurant !
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <h2 class="section-title">Le Garde-Manger : Le Tableau de Bord 🎛️</h2>
+    </div>
+    
+    <div class="dashboard-container">
+        <div class="intro-box" style="margin-bottom: 25px; background: white; border-left-color: var(--secondary);">
+            <strong>À vous de jouer la brigade !</strong> Saisissez les données du service. Vérifiez par vous-même : tant que l'hôtel n'est pas plein à 100%, votre RevPAR restera inférieur à votre Prix Moyen.
+        </div>
+
+        <div class="dashboard">
+            <div class="dash-panel">
+                <h3>🛏️ Pôle Réception</h3>
+                
+                <div class="input-group">
+                    <label>Chambres disponibles (Capacité totale)</label>
+                    <input type="number" id="chambres_dispo" placeholder="Ex: 50" min="1" oninput="calculerRatios()">
+                </div>
+                <div class="input-group">
+                    <label>Chambres louées cette nuit</label>
+                    <input type="number" id="chambres_louees" placeholder="Ex: 35" min="0" oninput="calculerRatios()">
+                </div>
+                <div class="input-group">
+                    <label>Chiffre d'Affaires Hébergement (€)</label>
+                    <input type="number" id="ca_chambres" placeholder="Ex: 4200" min="0" oninput="calculerRatios()">
+                </div>
+                <div class="input-group">
+                    <label>Chiffre d'Affaires TOTAL de l'établissement (€)</label>
+                    <input type="number" id="ca_total" placeholder="Ex: 6500" min="0" oninput="calculerRatios()">
+                </div>
+
+                <div class="results">
+                    <div class="result-item">
+                        <span>TO (Taux d'Occupation) :</span>
+                        <span id="res_to" class="result-value val-to">0 %</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Prix Moyen (PM) :</span>
+                        <span id="res_pm" class="result-value val-pm">0.00 €</span>
+                    </div>
+                    <div class="result-item">
+                        <span>RevPAR :</span>
+                        <span id="res_revpar" class="result-value val-revpar">0.00 €</span>
+                    </div>
+                    <div class="result-item">
+                        <span>TREVPAR :</span>
+                        <span id="res_trevpar" class="result-value" style="background-color: var(--accent-yellow); color: var(--secondary);">0.00 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-panel">
+                <h3>🍽️ Pôle Restauration</h3>
+                
+                <div class="input-group">
+                    <label>Couverts totaux servis</label>
+                    <input type="number" id="couverts_servis" placeholder="Ex: 85" min="0" oninput="calculerRatios()">
+                </div>
+                <div class="input-group">
+                    <label>Chiffre d'Affaires Restaurant (€)</label>
+                    <input type="number" id="ca_restau" placeholder="Ex: 2500" min="0" oninput="calculerRatios()">
+                </div>
+                
+                <hr style="border: 1px dashed #bdc3c7; margin: 25px 0;">
+                
+                <div class="input-group">
+                    <label>Clients présents à l'hôtel</label>
+                    <input type="number" id="clients_hotel" placeholder="Ex: 70" min="1" oninput="calculerRatios()">
+                </div>
+                <div class="input-group">
+                    <label>Dont couverts servis aux clients hôtel</label>
+                    <input type="number" id="couverts_clients_hotel" placeholder="Ex: 40" min="0" oninput="calculerRatios()">
+                </div>
+
+                <div class="results">
+                    <div class="result-item">
+                        <span>Ticket Moyen :</span>
+                        <span id="res_ticket" class="result-value val-pm">0.00 €</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Taux de Captage :</span>
+                        <span id="res_captage" class="result-value val-captage">0 %</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleCloche(id) {
+        const element = document.getElementById(id);
+        if (element.style.display === "block") {
+            element.style.display = "none";
+        } else {
+            element.style.display = "block";
+        }
+    }
+
+    function getVal(id) {
+        const val = parseFloat(document.getElementById(id).value);
+        return isNaN(val) ? 0 : val;
+    }
+
+    function formaterEuro(valeur) {
+        if (!isFinite(valeur) || isNaN(valeur)) return "0.00 €";
+        return valeur.toFixed(2) + " €";
+    }
+
+    function formaterPourcentage(valeur) {
+        if (!isFinite(valeur) || isNaN(valeur)) return "0 %";
+        return Math.min(valeur, 100).toFixed(1) + " %";
+    }
+
+    function calculerRatios() {
+        const dispo = getVal('chambres_dispo');
+        const louees = getVal('chambres_louees');
+        const ca_chambres = getVal('ca_chambres');
+        const ca_total = getVal('ca_total');
+        
+        const couverts = getVal('couverts_servis');
+        const ca_restau = getVal('ca_restau');
+        const clients_hotel = getVal('clients_hotel');
+        const couverts_hotel = getVal('couverts_clients_hotel');
+
+        const to = dispo > 0 ? (louees / dispo) * 100 : 0;
+        const pm = louees > 0 ? (ca_chambres / louees) : 0;
+        const revpar = dispo > 0 ? (ca_chambres / dispo) : 0;
+        const trevpar = dispo > 0 ? (ca_total / dispo) : 0;
+
+        const ticket = couverts > 0 ? (ca_restau / couverts) : 0;
+        const captage = clients_hotel > 0 ? (couverts_hotel / clients_hotel) * 100 : 0;
+
+        document.getElementById('res_to').textContent = formaterPourcentage(to);
+        document.getElementById('res_pm').textContent = formaterEuro(pm);
+        document.getElementById('res_revpar').textContent = formaterEuro(revpar);
+        document.getElementById('res_trevpar').textContent = formaterEuro(trevpar);
+        
+        document.getElementById('res_ticket').textContent = formaterEuro(ticket);
+        document.getElementById('res_captage').textContent = formaterPourcentage(captage);
+    }
+</script>
+</body>
+</html>
